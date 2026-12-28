@@ -1,0 +1,16 @@
+{
+  "name": "fsd-experiment-12",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild client/main.jsx --bundle --minify --outfile=dist/app.js && node -e \"require('fs').copyFileSync('client/index.html','dist/index.html')\"",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "5",
+    "mongodb": "6",
+    "react": "19",
+    "react-dom": "19",
+    "esbuild": "0.25"
+  }
+}

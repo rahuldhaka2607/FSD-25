@@ -1,0 +1,9 @@
+{
+  "name": "fsd-experiment-02",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {}
+}
