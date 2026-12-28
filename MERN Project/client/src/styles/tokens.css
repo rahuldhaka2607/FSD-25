@@ -1,0 +1,78 @@
+:root {
+  /* Light mode — Calm Academic Workspace */
+  --bg-app: #F5F8F7;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #EDF4F1;
+  --bg-sidebar: #F9FBFA;
+  --bg-elevated: #FFFFFF;
+
+  --brand-primary: #256D60;
+  --brand-hover: #1C554B;
+  --brand-pressed: #16473F;
+  --brand-soft: #DDF0E9;
+  --brand-foreground: #FFFFFF;
+
+  --accent-secondary: #496985;
+  --soft-blue: #E7EFF7;
+  --soft-lavender: #EEEAF7;
+  --soft-peach: #F9EEE5;
+  --soft-amber: #FBF3DE;
+
+  --text-primary: #182D2A;
+  --text-secondary: #526764;
+  --text-muted: #617571;
+
+  --border-color: #DFE8E5;
+  --divider-color: #E8EEEB;
+
+  --status-success: #217653;
+  --status-success-soft: #E0F2EA;
+  --status-warning: #936116;
+  --status-warning-soft: #FBF3DE;
+  --status-error: #B84343;
+  --status-error-soft: #FCEAEA;
+  --status-info: #35668C;
+  --status-info-soft: #E7EFF7;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  /* Dark mode — Deep Quiet Slate-Teal */
+  --bg-app: #111B1D;
+  --bg-sidebar: #152224;
+  --bg-card: #1B2B2D;
+  --bg-secondary: #1E3033;
+  --bg-elevated: #233638;
+
+  --brand-primary: #79C8B1;
+  --brand-hover: #64B8A0;
+  --brand-pressed: #52A890;
+  --brand-soft: rgba(121, 200, 177, 0.16);
+  --brand-foreground: #111B1D;
+
+  --accent-secondary: #98B9D4;
+  --soft-blue: rgba(152, 185, 212, 0.14);
+  --soft-lavender: rgba(185, 174, 224, 0.14);
+  --soft-peach: rgba(232, 179, 144, 0.14);
+  --soft-amber: rgba(232, 198, 120, 0.14);
+
+  --text-primary: #E7F0EE;
+  --text-secondary: #AFBFBC;
+  --text-muted: #9AAEAA;
+
+  --border-color: #304547;
+  --divider-color: #26393B;
+
+  --status-success: #55C392;
+  --status-success-soft: rgba(85, 195, 146, 0.15);
+  --status-warning: #E5B15E;
+  --status-warning-soft: rgba(229, 177, 94, 0.15);
+  --status-error: #EB7B7B;
+  --status-error-soft: rgba(235, 123, 123, 0.15);
+  --status-info: #7CB4DE;
+  --status-info-soft: rgba(124, 180, 222, 0.15);
+}
