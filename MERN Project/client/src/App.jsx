@@ -1,15 +1,19 @@
 import { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { DashboardSkeleton } from '@/components/ui/LoadingSkeleton';
 import { useAuth } from '@/contexts/AuthContext';
 import { ProtectedRoute, PublicOnlyRoute } from '@/routes/ProtectedRoute';
 import { WorkspaceLayout } from '@/components/layout/WorkspaceLayout';
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 
 const LandingPage = lazy(() => import('@/pages/public/LandingPage'));
 const LoginPage = lazy(() => import('@/pages/public/LoginPage'));
 const RegisterPage = lazy(() => import('@/pages/public/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('@/pages/public/ForgotPasswordPage'));
+const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
 const ProfilePage = lazy(() => import('@/pages/shared/ProfilePage'));
+const SettingsPage = lazy(() => import('@/pages/shared/SettingsPage'));
+const NotificationsPage = lazy(() => import('@/pages/shared/NotificationsPage'));
 
 function PageLoader() {
   return (
@@ -33,42 +37,46 @@ export default function App() {
   const { loginAsDemo } = useAuth();
 
   return (
-    <Suspense fallback={<PageLoader />}>
-      <Routes>
-        <Route path="/" element={<LandingPage onDemoAuthenticate={loginAsDemo} />} />
+    <ErrorBoundary>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<LandingPage onDemoAuthenticate={loginAsDemo} />} />
 
-        <Route element={<PublicOnlyRoute />}>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        </Route>
-
-        <Route element={<ProtectedRoute allowedRoles={['student', 'faculty', 'admin']} />}>
-          <Route element={<WorkspaceLayout />}>
-            <Route path="/profile" element={<ProfilePage />} />
+          <Route element={<PublicOnlyRoute />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           </Route>
-        </Route>
 
-        <Route element={<ProtectedRoute allowedRoles={['student']} />}>
-          <Route element={<WorkspaceLayout />}>
-            <Route path="/dashboard" element={<PlaceholderWorkspace title="Student Dashboard" />} />
+          <Route element={<ProtectedRoute allowedRoles={['student', 'faculty', 'admin']} />}>
+            <Route element={<WorkspaceLayout />}>
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/notifications" element={<NotificationsPage />} />
+            </Route>
           </Route>
-        </Route>
 
-        <Route element={<ProtectedRoute allowedRoles={['faculty']} />}>
-          <Route element={<WorkspaceLayout />}>
-            <Route path="/faculty" element={<PlaceholderWorkspace title="Faculty Dashboard" />} />
+          <Route element={<ProtectedRoute allowedRoles={['student']} />}>
+            <Route element={<WorkspaceLayout />}>
+              <Route path="/dashboard" element={<PlaceholderWorkspace title="Student Dashboard" />} />
+            </Route>
           </Route>
-        </Route>
 
-        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
-          <Route element={<WorkspaceLayout />}>
-            <Route path="/admin" element={<PlaceholderWorkspace title="Admin Dashboard" />} />
+          <Route element={<ProtectedRoute allowedRoles={['faculty']} />}>
+            <Route element={<WorkspaceLayout />}>
+              <Route path="/faculty" element={<PlaceholderWorkspace title="Faculty Dashboard" />} />
+            </Route>
           </Route>
-        </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Suspense>
+          <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+            <Route element={<WorkspaceLayout />}>
+              <Route path="/admin" element={<PlaceholderWorkspace title="Admin Dashboard" />} />
+            </Route>
+          </Route>
+
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
