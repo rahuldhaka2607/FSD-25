@@ -82,7 +82,7 @@ export default function SettingsPage() {
     setDeactivating(true);
     try {
       await api.post('/auth/deactivate');
-      await logout();
+      await logout({ skipServerCall: true });
       toast.info('Account deactivated.');
       navigate('/');
     } catch (err) {

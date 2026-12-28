@@ -8,6 +8,7 @@ import { AuthLayout } from './components/AuthLayout';
 import { Input } from '@/components/forms/Input';
 import { Checkbox } from '@/components/forms/Checkbox';
 import { Button } from '@/components/ui/Button';
+import { api } from '@/services/api';
 import { getHomePathForRole, useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 
@@ -25,6 +26,11 @@ export default function LoginPage() {
   const toast = useToast();
   const [serverError, setServerError] = useState('');
   const [demoLoadingRole, setDemoLoadingRole] = useState('');
+  const [slowStartup, setSlowStartup] = useState(false);
+
+  useEffect(() => {
+    api.get('/health', { timeout: 25000 }).catch(() => {});
+  }, []);
 
   const {
     register,
@@ -44,6 +50,7 @@ export default function LoginPage() {
   const handleDemo = async (role) => {
     setServerError('');
     setDemoLoadingRole(role);
+    const slowTimer = window.setTimeout(() => setSlowStartup(true), 2200);
     try {
       const user = await loginAsDemo(role);
       toast.success(`Signed in as ${user.fullName}`);
@@ -51,6 +58,8 @@ export default function LoginPage() {
     } catch (err) {
       setServerError(err?.response?.data?.message || 'Unable to launch demo session.');
     } finally {
+      window.clearTimeout(slowTimer);
+      setSlowStartup(false);
       setDemoLoadingRole('');
     }
   };
@@ -130,6 +139,12 @@ export default function LoginPage() {
         <Button type="submit" loading={isSubmitting} className="w-full">
           Sign in
         </Button>
+
+        {slowStartup && (
+          <p className="text-center text-xs font-medium text-brand">
+            Waking up the free-tier API service — please wait a few seconds...
+          </p>
+        )}
       </form>
 
       <div className="mt-6 border-t border-line-divider pt-5">

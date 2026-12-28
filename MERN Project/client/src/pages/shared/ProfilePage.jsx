@@ -47,6 +47,9 @@ export default function ProfilePage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(profileSchema),
+    resetOptions: {
+      keepDirtyValues: true,
+    },
     values: {
       fullName: profileUser?.fullName || '',
       phone: profileUser?.phone || '',

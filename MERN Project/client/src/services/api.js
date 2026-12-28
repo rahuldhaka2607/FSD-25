@@ -32,6 +32,7 @@ export function clearStoredToken() {
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 45000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -49,7 +50,12 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error?.response?.status === 401 && typeof window !== 'undefined') {
+    const reqUrl = error?.config?.url || '';
+    const isAuthAttempt =
+      reqUrl.includes('/auth/login') ||
+      reqUrl.includes('/auth/demo') ||
+      reqUrl.includes('/auth/logout');
+    if (error?.response?.status === 401 && !isAuthAttempt && typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('campusplus:unauthorized'));
     }
     return Promise.reject(error);

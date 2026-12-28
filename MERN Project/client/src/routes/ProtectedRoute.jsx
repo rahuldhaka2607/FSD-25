@@ -1,17 +1,17 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { DashboardSkeleton } from '@/components/ui/LoadingSkeleton';
+import { ColdStartScreen } from '@/components/ui/ColdStartScreen';
 import { getHomePathForRole, useAuth } from '@/contexts/AuthContext';
 
 export function ProtectedRoute({ allowedRoles = [] }) {
-  const { user, loading, isAuthenticated } = useAuth();
+  const { user, loading, slowStartup, connectionError, isAuthenticated, refreshUser } = useAuth();
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-canvas p-6 sm:p-8">
-        <DashboardSkeleton />
-      </div>
-    );
+    return <ColdStartScreen slowStartup={slowStartup} onRetry={refreshUser} />;
+  }
+
+  if (connectionError && !isAuthenticated) {
+    return <ColdStartScreen isError slowStartup onRetry={refreshUser} />;
   }
 
   if (!isAuthenticated) {
@@ -26,14 +26,10 @@ export function ProtectedRoute({ allowedRoles = [] }) {
 }
 
 export function PublicOnlyRoute() {
-  const { user, loading, isAuthenticated } = useAuth();
+  const { user, loading, slowStartup, isAuthenticated, refreshUser } = useAuth();
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-canvas p-6 sm:p-8">
-        <DashboardSkeleton />
-      </div>
-    );
+    return <ColdStartScreen slowStartup={slowStartup} onRetry={refreshUser} />;
   }
 
   if (isAuthenticated) {
