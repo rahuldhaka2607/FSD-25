@@ -991,13 +991,23 @@ export async function seedDatabase() {
   };
 }
 
+export async function seedIfEmpty() {
+  const existingUsers = await User.countDocuments();
+  if (existingUsers > 0) {
+    return { skipped: true, existingUsers };
+  }
+  const summary = await seedDatabase();
+  return { skipped: false, ...summary };
+}
+
 const isDirectExecution =
   process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('/scripts/seed.js');
 
 if (isDirectExecution) {
+  const ifEmpty = process.argv.includes('--if-empty');
   connectDatabase()
     .then(async () => {
-      const summary = await seedDatabase();
+      const summary = ifEmpty ? await seedIfEmpty() : await seedDatabase();
       console.log('CampusPlus seed completed:', summary);
       await disconnectDatabase();
       process.exit(0);

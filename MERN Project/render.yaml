@@ -20,6 +20,8 @@ services:
         value: https://campusplus-rahul-dhaka.vercel.app
       - key: ALLOWED_ORIGINS
         value: https://campusplus-rahul-dhaka.vercel.app
+      - key: AUTO_SEED_IF_EMPTY
+        value: "true"
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET

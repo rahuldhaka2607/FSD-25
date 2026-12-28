@@ -1,10 +1,18 @@
 import app from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { env, validateEnv } from './config/env.js';
+import { seedIfEmpty } from '../scripts/seed.js';
 
 async function startServer() {
   validateEnv();
   await connectDatabase();
+
+  if (process.env.AUTO_SEED_IF_EMPTY === 'true') {
+    const seedResult = await seedIfEmpty();
+    if (!seedResult.skipped) {
+      console.log('Initial CampusPlus seed completed:', seedResult);
+    }
+  }
 
   const server = app.listen(env.port, () => {
     console.log(`CampusPlus API listening on http://localhost:${env.port} (${env.nodeEnv})`);
