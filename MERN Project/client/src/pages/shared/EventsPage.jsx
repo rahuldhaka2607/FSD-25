@@ -164,6 +164,7 @@ export default function EventsPage() {
                         {new Date(ev.startDate).toLocaleString('en-IN', {
                           dateStyle: 'medium',
                           timeStyle: 'short',
+                          timeZone: 'Asia/Kolkata',
                         })}
                       </span>
                     </p>

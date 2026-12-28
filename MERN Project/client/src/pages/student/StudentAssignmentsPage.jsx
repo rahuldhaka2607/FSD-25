@@ -184,6 +184,7 @@ export default function StudentAssignmentsPage() {
                       {new Date(item.dueDate).toLocaleString('en-IN', {
                         dateStyle: 'medium',
                         timeStyle: 'short',
+                        timeZone: 'Asia/Kolkata',
                       })}
                     </span>
                     <span>Max marks: {item.maxMarks}</span>

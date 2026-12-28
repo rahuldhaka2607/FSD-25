@@ -129,9 +129,9 @@ export function LandingWorkflowAndFaq({ onDemoLogin, demoLoadingRole }) {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 border-t border-line-divider">
+      <section className="py-12 sm:py-16 border-t border-line-divider">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="rounded-[20px] border border-brand/20 bg-brand-soft/65 p-8 sm:p-12 text-center">
+          <div className="rounded-[20px] border border-line bg-brand-soft p-8 sm:p-11 text-center">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink-primary">
               Ready for a calmer academic workflow?
             </h2>
