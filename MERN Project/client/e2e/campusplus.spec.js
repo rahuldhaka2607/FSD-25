@@ -40,6 +40,6 @@ test.describe('CampusPlus End-to-End Flows', () => {
 
     await page.getByRole('button', { name: /admin demo/i }).click();
     await expect(page).toHaveURL(/\/admin/);
-    await expect(page.getByText(/admin control panel/i)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /admin control panel/i })).toBeVisible();
   });
 });
