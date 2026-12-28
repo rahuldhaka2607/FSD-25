@@ -5,25 +5,29 @@ const TOKEN_KEY = 'campusplus_token';
 
 export function getStoredToken() {
   if (typeof window === 'undefined') return null;
-  return window.localStorage.getItem(TOKEN_KEY) || window.sessionStorage.getItem(TOKEN_KEY);
+  return (
+    window.localStorage?.getItem(TOKEN_KEY) ||
+    window.sessionStorage?.getItem(TOKEN_KEY) ||
+    null
+  );
 }
 
 export function setStoredToken(token, rememberMe = true) {
   if (typeof window === 'undefined') return;
-  window.localStorage.removeItem(TOKEN_KEY);
-  window.sessionStorage.removeItem(TOKEN_KEY);
+  window.localStorage?.removeItem(TOKEN_KEY);
+  window.sessionStorage?.removeItem(TOKEN_KEY);
   if (!token) return;
   if (rememberMe) {
-    window.localStorage.setItem(TOKEN_KEY, token);
+    window.localStorage?.setItem(TOKEN_KEY, token);
   } else {
-    window.sessionStorage.setItem(TOKEN_KEY, token);
+    window.sessionStorage?.setItem(TOKEN_KEY, token);
   }
 }
 
 export function clearStoredToken() {
   if (typeof window === 'undefined') return;
-  window.localStorage.removeItem(TOKEN_KEY);
-  window.sessionStorage.removeItem(TOKEN_KEY);
+  window.localStorage?.removeItem(TOKEN_KEY);
+  window.sessionStorage?.removeItem(TOKEN_KEY);
 }
 
 export const api = axios.create({

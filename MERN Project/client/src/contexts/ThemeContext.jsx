@@ -12,7 +12,7 @@ function getSystemDark() {
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
-    if (typeof window === 'undefined') return 'system';
+    if (typeof window === 'undefined' || !window.localStorage) return 'system';
     const saved = window.localStorage.getItem(STORAGE_KEY);
     return VALID_MODES.includes(saved) ? saved : 'system';
   });
@@ -42,7 +42,7 @@ export function ThemeProvider({ children }) {
   const setTheme = useCallback((next) => {
     const safeMode = VALID_MODES.includes(next) ? next : 'system';
     setThemeState(safeMode);
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && window.localStorage) {
       window.localStorage.setItem(STORAGE_KEY, safeMode);
     }
   }, []);
