@@ -11,7 +11,7 @@ import {
   registerUser,
   resetPassword,
 } from '../controllers/authController.js';
-import { authenticate } from '../middleware/authMiddleware.js';
+import { authenticate, authenticatePopulated } from '../middleware/authMiddleware.js';
 import { validateBody } from '../middleware/validateRequest.js';
 import {
   changePasswordSchema,
@@ -44,7 +44,7 @@ router.post('/demo', authLimiter, validateBody(demoLoginSchema), demoLogin);
 router.post('/forgot-password', authLimiter, validateBody(forgotPasswordSchema), forgotPassword);
 router.post('/reset-password', authLimiter, validateBody(resetPasswordSchema), resetPassword);
 
-router.get('/me', authenticate, getCurrentUser);
+router.get('/me', authenticatePopulated, getCurrentUser);
 router.post('/logout', authenticate, logoutUser);
 router.post('/change-password', authenticate, validateBody(changePasswordSchema), changePassword);
 router.post('/deactivate', authenticate, deactivateOwnAccount);

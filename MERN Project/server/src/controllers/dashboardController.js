@@ -26,7 +26,7 @@ export const getStudentDashboard = asyncHandler(async (req, res) => {
   const deptId = user.department?._id || user.department;
   const todayDay = getTodayWeekdayKolkata();
 
-  const [settings, enrollments, records, resources, upcomingEvents, announcements] =
+  const [settings, enrollments, records, resources, upcomingEvents, announcements, todayTimetable] =
     await Promise.all([
       SystemSettings.findOne({ key: 'default' }).lean(),
       Enrollment.find({ student: user._id, status: 'enrolled' })
@@ -54,9 +54,17 @@ export const getStudentDashboard = asyncHandler(async (req, res) => {
           ...(sectionId ? [{ scope: 'Section', section: sectionId }] : []),
         ],
       })
+        .select('-readBy')
         .sort({ isPinned: -1, publishedAt: -1 })
         .limit(4)
         .lean(),
+      sectionId
+        ? Timetable.find({ section: sectionId, dayOfWeek: todayDay })
+            .populate('subject', 'name code')
+            .populate('faculty', 'fullName')
+            .sort({ startTime: 1 })
+            .lean()
+        : Promise.resolve([]),
     ]);
 
   const targetPercent = settings?.attendanceTargetPercent || 75;
@@ -138,6 +146,7 @@ export const getStudentDashboard = asyncHandler(async (req, res) => {
     : { isPublished: true, _id: null };
 
   const assignments = await Assignment.find(assignmentFilter)
+    .select('-instructions')
     .populate('subject', 'name code')
     .sort({ dueDate: 1 })
     .lean();
@@ -154,14 +163,6 @@ export const getStudentDashboard = asyncHandler(async (req, res) => {
       ...a,
       computedStatus: new Date() > new Date(a.dueDate) ? 'Overdue' : 'Pending',
     }));
-
-  const todayTimetable = sectionId
-    ? await Timetable.find({ section: sectionId, dayOfWeek: todayDay })
-        .populate('subject', 'name code')
-        .populate('faculty', 'fullName')
-        .sort({ startTime: 1 })
-        .lean()
-    : [];
 
   return res.status(200).json({
     success: true,

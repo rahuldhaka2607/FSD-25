@@ -5,13 +5,13 @@ import {
   updateProfile,
   updateProfileSchema,
 } from '../controllers/profileController.js';
-import { authenticate } from '../middleware/authMiddleware.js';
+import { authenticatePopulated } from '../middleware/authMiddleware.js';
 import { uploadAvatar } from '../middleware/uploadMiddleware.js';
 import { validateBody } from '../middleware/validateRequest.js';
 
 const router = Router();
 
-router.use(authenticate);
+router.use(authenticatePopulated);
 
 router.get('/', getProfile);
 router.patch('/', validateBody(updateProfileSchema), updateProfile);
