@@ -3,11 +3,13 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { DashboardSkeleton } from '@/components/ui/LoadingSkeleton';
 import { useAuth } from '@/contexts/AuthContext';
 import { ProtectedRoute, PublicOnlyRoute } from '@/routes/ProtectedRoute';
+import { WorkspaceLayout } from '@/components/layout/WorkspaceLayout';
 
 const LandingPage = lazy(() => import('@/pages/public/LandingPage'));
 const LoginPage = lazy(() => import('@/pages/public/LoginPage'));
 const RegisterPage = lazy(() => import('@/pages/public/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('@/pages/public/ForgotPasswordPage'));
+const ProfilePage = lazy(() => import('@/pages/shared/ProfilePage'));
 
 function PageLoader() {
   return (
@@ -41,16 +43,28 @@ export default function App() {
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         </Route>
 
+        <Route element={<ProtectedRoute allowedRoles={['student', 'faculty', 'admin']} />}>
+          <Route element={<WorkspaceLayout />}>
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
+        </Route>
+
         <Route element={<ProtectedRoute allowedRoles={['student']} />}>
-          <Route path="/dashboard" element={<PlaceholderWorkspace title="Student Dashboard" />} />
+          <Route element={<WorkspaceLayout />}>
+            <Route path="/dashboard" element={<PlaceholderWorkspace title="Student Dashboard" />} />
+          </Route>
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={['faculty']} />}>
-          <Route path="/faculty" element={<PlaceholderWorkspace title="Faculty Dashboard" />} />
+          <Route element={<WorkspaceLayout />}>
+            <Route path="/faculty" element={<PlaceholderWorkspace title="Faculty Dashboard" />} />
+          </Route>
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
-          <Route path="/admin" element={<PlaceholderWorkspace title="Admin Dashboard" />} />
+          <Route element={<WorkspaceLayout />}>
+            <Route path="/admin" element={<PlaceholderWorkspace title="Admin Dashboard" />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
