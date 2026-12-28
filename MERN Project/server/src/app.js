@@ -7,8 +7,10 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import mongoose from 'mongoose';
 import { env } from './config/env.js';
+import './models/registerModels.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
+import fileRoutes from './routes/fileRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -75,6 +77,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/files', fileRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
