@@ -1,0 +1,19 @@
+REACT NOTES
+
+React is a JavaScript library used for building user interfaces.
+
+Important React concepts:
+
+1. Components
+2. JSX
+3. Props
+4. State
+5. Hooks
+6. Events
+
+Common Hooks:
+
+useState()
+useEffect()
+
+React allows developers to create reusable UI components.

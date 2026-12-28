@@ -1,0 +1,16 @@
+{
+  "name": "notes-portal",
+  "version": "1.0.0",
+  "description": "Notes Portal App",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Prince",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

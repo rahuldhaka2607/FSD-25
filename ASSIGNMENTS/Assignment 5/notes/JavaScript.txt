@@ -1,0 +1,16 @@
+JAVASCRIPT NOTES
+
+JavaScript is a programming language used to make web pages interactive.
+
+Important concepts:
+
+1. Variables
+2. Functions
+3. Arrays
+4. Objects
+5. DOM
+6. Events
+7. Promises
+8. Async/Await
+
+JavaScript can be used for both frontend and backend development.

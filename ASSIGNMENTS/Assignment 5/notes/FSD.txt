@@ -1,0 +1,19 @@
+FULL STACK DEVELOPMENT
+
+Full Stack Development involves both frontend and backend development.
+
+Frontend:
+HTML
+CSS
+JavaScript
+React
+
+Backend:
+Node.js
+Express.js
+
+Database:
+MongoDB
+MySQL
+
+A full stack developer works on both client-side and server-side applications.
