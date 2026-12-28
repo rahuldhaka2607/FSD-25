@@ -16,6 +16,12 @@ import academicsRoutes from './routes/academicsRoutes.js';
 import attendanceRoutes from './routes/attendanceRoutes.js';
 import assignmentRoutes from './routes/assignmentRoutes.js';
 import resourceRoutes from './routes/resourceRoutes.js';
+import timetableRoutes from './routes/timetableRoutes.js';
+import eventRoutes from './routes/eventRoutes.js';
+import announcementRoutes from './routes/announcementRoutes.js';
+import notificationRoutes from './routes/notificationRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -88,6 +94,12 @@ export function createApp() {
   app.use('/api/attendance', attendanceRoutes);
   app.use('/api/assignments', assignmentRoutes);
   app.use('/api/resources', resourceRoutes);
+  app.use('/api/timetable', timetableRoutes);
+  app.use('/api/events', eventRoutes);
+  app.use('/api/announcements', announcementRoutes);
+  app.use('/api/notifications', notificationRoutes);
+  app.use('/api/dashboard', dashboardRoutes);
+  app.use('/api/admin', adminRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
