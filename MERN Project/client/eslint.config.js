@@ -44,7 +44,7 @@ export default [
     },
   },
   {
-    files: ['src/tests/**/*.{js,jsx}', '**/*.test.{js,jsx}', '**/*.spec.{js,jsx}'],
+    files: ['src/tests/**/*.{js,jsx}', 'e2e/**/*.js', 'playwright.config.js', '**/*.test.{js,jsx}', '**/*.spec.{js,jsx}'],
     languageOptions: {
       globals: {
         ...globals.browser,
