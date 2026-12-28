@@ -12,6 +12,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
 import fileRoutes from './routes/fileRoutes.js';
 import profileRoutes from './routes/profileRoutes.js';
+import academicsRoutes from './routes/academicsRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -80,6 +81,7 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/files', fileRoutes);
   app.use('/api/profile', profileRoutes);
+  app.use('/api/academics', academicsRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
