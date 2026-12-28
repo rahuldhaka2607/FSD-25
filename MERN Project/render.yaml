@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: campusplus-api-rahul-dhaka
+    runtime: node
+    plan: free
+    rootDir: MERN Project/server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CAMPUS_TIMEZONE
+        value: Asia/Kolkata
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_COOKIE_NAME
+        value: campusplus_token
+      - key: CLIENT_URL
+        value: https://campusplus-rahul-dhaka.vercel.app
+      - key: ALLOWED_ORIGINS
+        value: https://campusplus-rahul-dhaka.vercel.app
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
