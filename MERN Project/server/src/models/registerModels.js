@@ -1,0 +1,10 @@
+import './User.js';
+import './Department.js';
+import './Course.js';
+import './Semester.js';
+import './Section.js';
+import './Subject.js';
+import './Enrollment.js';
+import './FacultyAssignment.js';
+import './ActivityLog.js';
+import './SystemSettings.js';
