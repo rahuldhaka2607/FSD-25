@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import mongoose from 'mongoose';
 import { connectDatabase, disconnectDatabase } from '../src/config/db.js';
 import '../src/models/registerModels.js';
@@ -39,14 +40,23 @@ function toDateKey(date) {
   return `${y}-${m}-${day}`;
 }
 
-export async function seedDatabase() {
+const seedPassword = (localDefault) =>
+  process.env.NODE_ENV === 'production' ? randomBytes(32).toString('hex') : localDefault;
+
+export async function seedDatabase({ reset = false } = {}) {
   const db = mongoose.connection.db;
   if (!db) throw new Error('Database must be connected before seeding.');
 
   // Clean existing campusplus collections and GridFS files for idempotent reset
   const collections = await db.listCollections().toArray();
   for (const col of collections) {
-    await db.collection(col.name).deleteMany({});
+    if (col.type !== 'collection' || col.name.startsWith('system.')) continue;
+    const collection = db.collection(col.name);
+    if (reset && process.env.NODE_ENV !== 'production') {
+      await collection.deleteMany({});
+    } else if (await collection.findOne({}, { projection: { _id: 1 } })) {
+      throw new Error('Seeding requires an empty database.');
+    }
   }
 
   await SystemSettings.create({
@@ -176,11 +186,11 @@ export async function seedDatabase() {
   ]);
 
   // Password hashes
-  const studentPasswordHash = await User.hashPassword('DemoStudent@2026');
-  const facultyPasswordHash = await User.hashPassword('DemoFaculty@2026');
-  const demoAdminPasswordHash = await User.hashPassword('DemoAdmin@2026');
+  const studentPasswordHash = await User.hashPassword(seedPassword('DemoStudent@2026'));
+  const facultyPasswordHash = await User.hashPassword(seedPassword('DemoFaculty@2026'));
+  const demoAdminPasswordHash = await User.hashPassword(seedPassword('DemoAdmin@2026'));
   const realAdminPasswordHash = await User.hashPassword(
-    process.env.ADMIN_SEED_PASSWORD || 'CampusPlusAdmin@2026'
+    process.env.ADMIN_SEED_PASSWORD || seedPassword('CampusPlusAdmin@2026')
   );
 
   // Provision Real System Admin (non-demo) + Restricted Demo Admin
@@ -1007,7 +1017,7 @@ if (isDirectExecution) {
   const ifEmpty = process.argv.includes('--if-empty');
   connectDatabase()
     .then(async () => {
-      const summary = ifEmpty ? await seedIfEmpty() : await seedDatabase();
+      const summary = ifEmpty ? await seedIfEmpty() : await seedDatabase({ reset: true });
       console.log('CampusPlus seed completed:', summary);
       await disconnectDatabase();
       process.exit(0);
