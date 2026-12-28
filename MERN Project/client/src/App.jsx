@@ -22,21 +22,24 @@ const AnnouncementsPage = lazy(() => import('@/pages/shared/AnnouncementsPage'))
 const StudentDashboardPage = lazy(() => import('@/pages/student/StudentDashboardPage'));
 const StudentAttendancePage = lazy(() => import('@/pages/student/StudentAttendancePage'));
 const StudentAssignmentsPage = lazy(() => import('@/pages/student/StudentAssignmentsPage'));
+const FacultyDashboardPage = lazy(() => import('@/pages/faculty/FacultyDashboardPage'));
+const FacultyAttendancePage = lazy(() => import('@/pages/faculty/FacultyAttendancePage'));
+const FacultyAssignmentsPage = lazy(() => import('@/pages/faculty/FacultyAssignmentsPage'));
+const FacultyResourcesPage = lazy(() => import('@/pages/faculty/FacultyResourcesPage'));
+const FacultyStudentsPage = lazy(() => import('@/pages/faculty/FacultyStudentsPage'));
+const AdminDashboardPage = lazy(() => import('@/pages/admin/AdminDashboardPage'));
+const AdminUsersPage = lazy(() => import('@/pages/admin/AdminUsersPage'));
+const AdminAcademicsPage = lazy(() => import('@/pages/admin/AdminAcademicsPage'));
+const AdminTimetablePage = lazy(() => import('@/pages/admin/AdminTimetablePage'));
+const AdminEventsPage = lazy(() => import('@/pages/admin/AdminEventsPage'));
+const AdminAnnouncementsPage = lazy(() => import('@/pages/admin/AdminAnnouncementsPage'));
+const AdminReportsPage = lazy(() => import('@/pages/admin/AdminReportsPage'));
+const AdminSettingsPage = lazy(() => import('@/pages/admin/AdminSettingsPage'));
 
 function PageLoader() {
   return (
     <div className="min-h-screen bg-canvas p-6 sm:p-8">
       <DashboardSkeleton />
-    </div>
-  );
-}
-
-function PlaceholderWorkspace({ title }) {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-canvas p-6 text-ink-primary">
-      <div className="rounded-card border border-line bg-surface p-8 text-center shadow-soft">
-        <h1 className="font-heading text-xl font-semibold">{title}</h1>
-      </div>
     </div>
   );
 }
@@ -79,13 +82,24 @@ export default function App() {
 
           <Route element={<ProtectedRoute allowedRoles={['faculty']} />}>
             <Route element={<WorkspaceLayout />}>
-              <Route path="/faculty" element={<PlaceholderWorkspace title="Faculty Dashboard" />} />
+              <Route path="/faculty" element={<FacultyDashboardPage />} />
+              <Route path="/faculty/attendance" element={<FacultyAttendancePage />} />
+              <Route path="/faculty/assignments" element={<FacultyAssignmentsPage />} />
+              <Route path="/faculty/resources" element={<FacultyResourcesPage />} />
+              <Route path="/faculty/students" element={<FacultyStudentsPage />} />
             </Route>
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
             <Route element={<WorkspaceLayout />}>
-              <Route path="/admin" element={<PlaceholderWorkspace title="Admin Dashboard" />} />
+              <Route path="/admin" element={<AdminDashboardPage />} />
+              <Route path="/admin/users" element={<AdminUsersPage />} />
+              <Route path="/admin/academics" element={<AdminAcademicsPage />} />
+              <Route path="/admin/timetable" element={<AdminTimetablePage />} />
+              <Route path="/admin/events" element={<AdminEventsPage />} />
+              <Route path="/admin/announcements" element={<AdminAnnouncementsPage />} />
+              <Route path="/admin/reports" element={<AdminReportsPage />} />
+              <Route path="/admin/settings" element={<AdminSettingsPage />} />
             </Route>
           </Route>
 
