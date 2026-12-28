@@ -16,20 +16,24 @@
 - Automated Unit, Integration, Component, and Playwright E2E tests + Visual Screenshot QA & Refinements
 - Vercel SPA/API rewrite config (`client/vercel.json`) and Render blueprint (`render.yaml`)
 
-## Current Status
-- Local application fully built, tested, visually verified, and pushed to `origin/main`.
-- Ready for **Cloud Provisioning & Live Deployment** (MongoDB Atlas + Render + Vercel) and final README/Report link publication.
+## Production verification · 28 December 2026
 
-## Remaining Tasks
-- Provision MongoDB Atlas (`campusplus`) cluster and obtain `MONGODB_URI`
-- Deploy backend (`MERN Project/server`) to Render (`campusplus-api-rahul-dhaka`) and seed Atlas database
-- Deploy frontend (`MERN Project/client`) to Vercel (`campusplus-rahul-dhaka`)
-- Verify live deployed flows and publish verified URLs in `01_PROJECT_REPORT.md`, `06_DEPLOYMENT_GUIDE.md`, `MERN Project/README.md`, and root `README.md`
+[Open CampusPlus](https://campusplus-rahul-dhaka.vercel.app) · [Render health](https://campusplus-api-rahul-dhaka.onrender.com/api/health) · [Proxied health](https://campusplus-rahul-dhaka.vercel.app/api/health)
 
-## Verification Snapshot
-- **Project Commits:** Tracked via `git rev-list --count HEAD -- "MERN Project/"` (58+ commits pushed)
-- **Testing Results:** 16 server tests passed, 5 client component tests passed, 3 Playwright E2E tests passed, 0 ESLint errors/warnings
-- **Deployment Status:** Configs ready (`vercel.json`, `render.yaml`); awaiting cloud credentials / browser session authorization for live deployment
+Both health endpoints returned production status `ok` with the Atlas database connected. The seed activity recorded 30 students, five faculty and six subjects. The frontend uses Vercel Hobby, the API uses Render Free and the database uses Atlas Free.
 
-## Next Action
-- Authenticate with MongoDB Atlas, Render, and Vercel to deploy live services and verify public endpoints.
+| Production check | Observed result |
+| --- | --- |
+| Student | 39 of 45 classes attended. Six more attended classes projected 45/51, or 88.2%. The timetable survived a direct page refresh. |
+| Faculty | Four assigned classes and 30 enrolled students. The attendance view opened. |
+| Administrator | The demo dashboard and activity log displayed seeded records. |
+| Responsive layout | Desktop and 390 px mobile checks covered navigation, timetable, faculty overview and reports. |
+| Session | Signed out between demo roles. |
+
+No grades, attendance records or approvals were changed during these checks. Live file submission, password recovery and grading were not exercised. The [local testing report](docs/07_TESTING_REPORT.md) covers the earlier automated run.
+
+Count project commits from the repository root, excluding unrelated coursework and the root README update.
+
+```sh
+git rev-list --count 481c5d43ae878547ae3ceb35a54deead6cf92ce2..origin/main -- "MERN Project/"
+```
