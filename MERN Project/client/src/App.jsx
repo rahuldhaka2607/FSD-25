@@ -14,6 +14,14 @@ const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
 const ProfilePage = lazy(() => import('@/pages/shared/ProfilePage'));
 const SettingsPage = lazy(() => import('@/pages/shared/SettingsPage'));
 const NotificationsPage = lazy(() => import('@/pages/shared/NotificationsPage'));
+const StudyResourcesPage = lazy(() => import('@/pages/shared/StudyResourcesPage'));
+const BookmarksPage = lazy(() => import('@/pages/shared/BookmarksPage'));
+const TimetablePage = lazy(() => import('@/pages/shared/TimetablePage'));
+const EventsPage = lazy(() => import('@/pages/shared/EventsPage'));
+const AnnouncementsPage = lazy(() => import('@/pages/shared/AnnouncementsPage'));
+const StudentDashboardPage = lazy(() => import('@/pages/student/StudentDashboardPage'));
+const StudentAttendancePage = lazy(() => import('@/pages/student/StudentAttendancePage'));
+const StudentAssignmentsPage = lazy(() => import('@/pages/student/StudentAssignmentsPage'));
 
 function PageLoader() {
   return (
@@ -53,12 +61,19 @@ export default function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
+              <Route path="/resources" element={<StudyResourcesPage />} />
+              <Route path="/bookmarks" element={<BookmarksPage />} />
+              <Route path="/timetable" element={<TimetablePage />} />
+              <Route path="/events" element={<EventsPage />} />
+              <Route path="/announcements" element={<AnnouncementsPage />} />
             </Route>
           </Route>
 
           <Route element={<ProtectedRoute allowedRoles={['student']} />}>
             <Route element={<WorkspaceLayout />}>
-              <Route path="/dashboard" element={<PlaceholderWorkspace title="Student Dashboard" />} />
+              <Route path="/dashboard" element={<StudentDashboardPage />} />
+              <Route path="/attendance" element={<StudentAttendancePage />} />
+              <Route path="/assignments" element={<StudentAssignmentsPage />} />
             </Route>
           </Route>
 
