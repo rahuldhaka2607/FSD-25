@@ -1,12 +1,25 @@
 import app from './app.js';
+import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { env, validateEnv } from './config/env.js';
 
-function startServer() {
+async function startServer() {
   validateEnv();
+  await connectDatabase();
 
   const server = app.listen(env.port, () => {
     console.log(`CampusPlus API listening on http://localhost:${env.port} (${env.nodeEnv})`);
   });
+
+  const shutdown = async (signal) => {
+    console.log(`Received ${signal}. Closing CampusPlus API gracefully...`);
+    server.close(async () => {
+      await disconnectDatabase();
+      process.exit(0);
+    });
+  };
+
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
 
   server.on('error', (error) => {
     if (error.code === 'EADDRINUSE' && !env.isProduction) {
@@ -22,4 +35,7 @@ function startServer() {
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('Failed to start CampusPlus API:', err.message);
+  process.exit(1);
+});
