@@ -261,6 +261,7 @@ export default function StudentDashboardPage() {
                     stroke="var(--brand-primary)"
                     strokeWidth={2.2}
                     fill="url(#campusAttendanceFill)"
+                    isAnimationActive={false}
                   />
                 </AreaChart>
               </ResponsiveContainer>

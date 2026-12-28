@@ -1,20 +1,20 @@
 import { cn } from '@/utils/cn';
 
 const cardTones = {
-  sage: 'bg-brand-soft/65 border-brand/15',
-  blue: 'bg-accent-blue/80 border-accent/15',
-  lavender: 'bg-accent-lavender/80 border-line',
-  peach: 'bg-accent-peach/80 border-line',
-  amber: 'bg-accent-amber/80 border-line',
+  sage: 'bg-brand-soft border-line',
+  blue: 'bg-accent-blue border-line',
+  lavender: 'bg-accent-lavender border-line',
+  peach: 'bg-accent-peach border-line',
+  amber: 'bg-accent-amber border-line',
   default: 'bg-surface border-line',
 };
 
 const iconTones = {
-  sage: 'bg-surface/90 text-brand',
-  blue: 'bg-surface/90 text-status-info',
-  lavender: 'bg-surface/90 text-ink-primary',
-  peach: 'bg-surface/90 text-status-warning',
-  amber: 'bg-surface/90 text-status-warning',
+  sage: 'bg-surface text-brand',
+  blue: 'bg-surface text-status-info',
+  lavender: 'bg-surface text-ink-primary',
+  peach: 'bg-surface text-status-warning',
+  amber: 'bg-surface text-status-warning',
   default: 'bg-surface-secondary text-brand',
 };
 

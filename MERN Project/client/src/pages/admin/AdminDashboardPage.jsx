@@ -155,7 +155,13 @@ export default function AdminDashboardPage() {
                       fontSize: '12px',
                     }}
                   />
-                  <Bar dataKey="enrolledCount" fill="var(--brand-primary)" radius={[6, 6, 0, 0]} />
+                  <Bar
+                    dataKey="enrolledCount"
+                    name="Enrolled Students"
+                    fill="var(--brand-primary)"
+                    radius={[6, 6, 0, 0]}
+                    isAnimationActive={false}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>

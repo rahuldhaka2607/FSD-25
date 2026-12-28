@@ -308,7 +308,12 @@ export default function StudentAttendancePage() {
                     }}
                     formatter={(val) => [`${val}%`, 'Present']}
                   />
-                  <Bar dataKey="percentage" fill="var(--brand-primary)" radius={[6, 6, 0, 0]} />
+                  <Bar
+                    dataKey="percentage"
+                    fill="var(--brand-primary)"
+                    radius={[6, 6, 0, 0]}
+                    isAnimationActive={false}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -2,11 +2,11 @@ import { cn } from '@/utils/cn';
 
 const toneClasses = {
   default: 'bg-surface border-line',
-  sage: 'bg-brand-soft/60 border-line',
-  blue: 'bg-accent-blue/75 border-line',
-  lavender: 'bg-accent-lavender/75 border-line',
-  peach: 'bg-accent-peach/75 border-line',
-  amber: 'bg-accent-amber/75 border-line',
+  sage: 'bg-brand-soft border-line',
+  blue: 'bg-accent-blue border-line',
+  lavender: 'bg-accent-lavender border-line',
+  peach: 'bg-accent-peach border-line',
+  amber: 'bg-accent-amber border-line',
 };
 
 export function Card({ children, tone = 'default', className, ...props }) {

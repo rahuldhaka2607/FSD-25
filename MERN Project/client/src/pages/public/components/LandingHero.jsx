@@ -144,7 +144,7 @@ export function LandingHero({ onDemoLogin, demoLoadingRole }) {
             {/* Main preview */}
             <div className="lg:col-span-9 space-y-4">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="rounded-card border border-brand/15 bg-brand-soft/60 p-4">
+                <div className="rounded-card border border-line bg-brand-soft p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
                     Overall Attendance
                   </p>
@@ -153,14 +153,14 @@ export function LandingHero({ onDemoLogin, demoLoadingRole }) {
                     Healthy academic standing
                   </p>
                 </div>
-                <div className="rounded-card border border-line bg-accent-blue/75 p-4">
+                <div className="rounded-card border border-line bg-accent-blue p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
                     Pending Assignments
                   </p>
                   <p className="mt-1.5 font-heading text-2xl font-bold text-ink-primary">2 Due</p>
                   <p className="mt-1 text-xs text-ink-secondary">Next due in 3 days</p>
                 </div>
-                <div className="rounded-card border border-line bg-accent-amber/75 p-4">
+                <div className="rounded-card border border-line bg-accent-amber p-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
                     Today&apos;s Classes
                   </p>

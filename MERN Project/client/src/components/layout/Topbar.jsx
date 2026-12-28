@@ -41,13 +41,13 @@ export function Topbar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line-divider bg-surface/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-      <div className="flex items-center gap-3 min-w-0">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-line-divider bg-surface/90 px-3 backdrop-blur-md sm:gap-3 sm:px-6 lg:px-8">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line bg-surface text-ink-primary hover:bg-surface-secondary lg:hidden"
+          className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-control border border-line bg-surface text-ink-primary hover:bg-surface-secondary lg:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -57,7 +57,7 @@ export function Topbar({
         </h2>
       </div>
 
-      <div className="flex items-center gap-2.5 sm:gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <div className="hidden md:block w-60 lg:w-72">
           <SearchBar
             readOnly
@@ -73,7 +73,7 @@ export function Topbar({
           type="button"
           onClick={onOpenSearch}
           aria-label="Search campus"
-          className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-control border border-line bg-surface text-ink-secondary hover:bg-surface-secondary"
+          className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-control border border-line bg-surface text-ink-secondary hover:bg-surface-secondary"
         >
           <span className="sr-only">Search</span>
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -99,7 +99,7 @@ export function Topbar({
             }}
             aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
             aria-expanded={notifOpen}
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-control border border-line bg-surface text-ink-secondary hover:bg-surface-secondary hover:text-ink-primary transition-colors"
+            className="relative inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-control border border-line bg-surface text-ink-secondary hover:bg-surface-secondary hover:text-ink-primary transition-colors"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
@@ -163,7 +163,7 @@ export function Topbar({
               setNotifOpen(false);
             }}
             aria-expanded={profileOpen}
-            className="inline-flex min-h-[40px] items-center gap-2 rounded-control border border-line bg-surface pl-1.5 pr-2.5 py-1 hover:bg-surface-secondary transition-colors"
+            className="inline-flex min-h-[36px] sm:min-h-[40px] items-center gap-1.5 sm:gap-2 rounded-control border border-line bg-surface p-1 sm:pl-1.5 sm:pr-2.5 hover:bg-surface-secondary transition-colors"
           >
             <Avatar src={user?.avatarUrl} name={user?.fullName || 'Campus User'} size="sm" />
             <div className="hidden sm:block text-left leading-tight">
@@ -172,7 +172,7 @@ export function Topbar({
               </p>
               <p className="text-[11px] capitalize text-ink-muted">{user?.role || 'student'}</p>
             </div>
-            <ChevronDown className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
+            <ChevronDown className="hidden sm:block h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
           </button>
 
           {profileOpen && (

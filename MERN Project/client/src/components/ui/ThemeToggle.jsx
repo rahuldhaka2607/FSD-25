@@ -56,7 +56,7 @@ export function ThemeToggle({ variant = 'icon', className }) {
       title={`Theme: ${modeMeta[theme].label} (click to switch)`}
       aria-label={`Theme is ${modeMeta[theme].label}. Click to switch theme mode.`}
       className={cn(
-        'inline-flex h-10 w-10 items-center justify-center rounded-control border border-line bg-surface text-ink-secondary',
+        'inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-control border border-line bg-surface text-ink-secondary',
         'hover:bg-surface-secondary hover:text-ink-primary transition-colors duration-150',
         className
       )}
